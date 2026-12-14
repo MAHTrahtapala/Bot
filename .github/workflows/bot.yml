@@ -1,0 +1,28 @@
+name: Run APK Scanner Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2,8 * * *' # UTC 02:00 & 08:00 (MMT 08:30 AM - 08:30 PM, 12 hrs/day)
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install cryptography
+
+      - name: Run Bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          DEV_KEY: ${{ secrets.DEV_KEY }}
+          OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
+        run: timeout 5h50m python3 enc_apk_scan_bot_github.py || true
