@@ -25,4 +25,4 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           DEV_KEY: ${{ secrets.DEV_KEY }}
           OWNER_CHAT_ID: ${{ secrets.OWNER_CHAT_ID }}
-        run: timeout 5h50m python3 enc_apk_scan_bot_github.py || true
+        run: timeout 350m python3 enc_apk_scan_bot_github.py || true
